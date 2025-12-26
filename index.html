@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Barbe Leyton | Tradición & Estilo</title>
+    
+    <!-- Fuentes Google: Oswald (Títulos) y Roboto (Cuerpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Iconos: FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Framework CSS: Tailwind (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuración personalizada de colores "The Barbe Leyton" -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'leyton-green': '#0F2A23',      /* Verde Oscuro Profundo (Principal) */
+                        'leyton-cream': '#E6D5B8',      /* Beige / Crema (Textos destacados) */
+                        'leyton-copper': '#8B5E3C',     /* Cobre / Marrón Cuero (Acentos y Botones) */
+                        'leyton-copper-hover': '#A06D46', /* Cobre más claro para hover */
+                        'leyton-black': '#121212',      /* Negro Carbón (Fondos) */
+                        'leyton-dark': '#081613',       /* Verde casi negro para footer/contrastes */
+                    },
+                    fontFamily: {
+                        'header': ['Oswald', 'sans-serif'],
+                        'body': ['Roboto', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'copper': '0 4px 20px -5px rgba(139, 94, 60, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos base */
+        body {
+            background-color: #121212;
+            color: #E6D5B8; /* Texto base crema */
+        }
+        
+        /* Gradiente metálico para textos especiales */
+        .copper-gradient-text {
+            background: linear-gradient(to right, #E6D5B8, #8B5E3C, #E6D5B8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 4s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Fix para el autocompletado en fondo oscuro */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover, 
+        input:-webkit-autofill:focus, 
+        input:-webkit-autofill:active {
+            -webkit-box-shadow: 0 0 0 30px #0F2A23 inset !important;
+            -webkit-text-fill-color: #E6D5B8 !important;
+            border-color: #8B5E3C !important;
+        }
+        
+        /* Imagen de fondo Hero estilo "Barbería Clásica/Madera" */
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1503951914875-befbb7135952?q=80&w=2070&auto=format&fit=crop'); 
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+        }
+
+        /* Patrón sutil para secciones planas */
+        .pattern-bg {
+            background-color: #0F2A23;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="font-body overflow-x-hidden selection:bg-leyton-copper selection:text-white">
+
+    <!-- HEADER / NAV -->
+    <header class="fixed w-full top-0 z-50 bg-leyton-green/95 backdrop-blur-md border-b border-leyton-copper/20 transition-all duration-300 shadow-lg" id="navbar">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-header font-bold tracking-widest text-leyton-cream uppercase flex items-center gap-3">
+                <div class="w-10 h-10 border-2 border-leyton-copper rounded-full flex items-center justify-center bg-leyton-black">
+                    <i class="fa-solid fa-mustache text-leyton-copper text-lg"></i>
+                </div>
+                <span>THE BARBE <span class="text-leyton-copper">LEYTON</span></span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex gap-8 items-center">
+                <a href="#servicios" class="text-sm font-medium uppercase tracking-wider text-leyton-cream/80 hover:text-leyton-copper transition-colors">Servicios</a>
+                <a href="#opiniones" class="text-sm font-medium uppercase tracking-wider text-leyton-cream/80 hover:text-leyton-copper transition-colors">Opiniones</a>
+                <a href="#reservar" class="bg-leyton-copper text-white px-6 py-2.5 rounded-sm font-header font-medium uppercase text-sm tracking-wide hover:bg-leyton-copper-hover transition-all transform hover:-translate-y-0.5 shadow-copper border border-transparent hover:border-leyton-cream/30">
+                    Reservar Turno
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-leyton-cream text-2xl hover:text-leyton-copper transition-colors" id="mobile-menu-btn">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div class="md:hidden bg-leyton-dark border-t border-leyton-copper/20 hidden transition-all" id="mobile-menu">
+            <div class="flex flex-col p-6 gap-4">
+                <a href="#servicios" class="text-center py-2 text-leyton-cream hover:text-leyton-copper border-b border-leyton-white/5">SERVICIOS</a>
+                <a href="#opiniones" class="text-center py-2 text-leyton-cream hover:text-leyton-copper border-b border-leyton-white/5">OPINIONES</a>
+                <a href="#reservar" class="text-center py-3 bg-leyton-copper/20 text-leyton-copper font-bold border border-leyton-copper/30 rounded mt-2">RESERVAR AHORA</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-bg h-screen relative flex items-center justify-center text-center px-4">
+        <!-- Overlay: Gradiente oscuro verdoso -->
+        <div class="absolute inset-0 bg-gradient-to-b from-leyton-black/80 via-leyton-green/70 to-leyton-black/90"></div>
+        
+        <div class="relative z-10 max-w-5xl animate-fade-in-up pt-16">
+            <div class="inline-block border-b-2 border-leyton-copper mb-6 pb-1">
+                <p class="text-leyton-cream font-header tracking-[0.4em] uppercase text-xs md:text-sm font-semibold">Tu estilo Nuestra Imagen</p>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-header font-bold text-white mb-6 leading-none shadow-black drop-shadow-lg">
+                TU LINEA <br> <span class="copper-gradient-text">NUESTRO ESTILO</span>
+            </h1>
+            
+            <p class="text-leyton-cream/80 text-lg md:text-xl mb-12 font-light max-w-2xl mx-auto border-l-2 border-leyton-copper pl-6 text-left md:text-center md:border-l-0 md:pl-0 font-body">
+                Corte, barba y estilo profesional. Tu imagen en manos profesionales.
+            </p>
+            
+            <div class="flex flex-col md:flex-row gap-5 justify-center">
+                <a href="#reservar" class="bg-leyton-copper text-white px-10 py-4 rounded-sm font-header font-bold uppercase tracking-widest hover:bg-leyton-copper-hover transition-all shadow-copper flex items-center justify-center gap-3 group">
+                    <i class="fa-regular fa-calendar-check group-hover:animate-pulse"></i> Reservar Turno
+                </a>
+                <a href="#servicios" class="border border-leyton-cream/30 text-leyton-cream px-10 py-4 rounded-sm font-header font-bold uppercase tracking-widest hover:border-leyton-copper hover:text-leyton-copper hover:bg-leyton-black/50 transition-all flex items-center justify-center backdrop-blur-sm">
+                    Ver Servicios
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING SECTION -->
+    <section id="reservar" class="py-24 bg-leyton-black relative border-t border-leyton-copper/10">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-16 items-start">
+                
+                <!-- Booking Info & Benefits -->
+                <div class="lg:w-5/12 pt-4">
+                    <h2 class="text-4xl md:text-5xl font-header font-bold text-leyton-cream mb-6">RESERVÁ TU <span class="text-leyton-copper">LUGAR</span></h2>
+                    <p class="text-gray-400 mb-10 text-lg font-light leading-relaxed">
+                        En <span class="font-bold text-leyton-cream">THE BARBE LEYTON</span>, tu tiempo es tan valioso como tu imagen. Agenda tu cita en segundos.
+                    </p>
+                    
+                    <div class="space-y-8">
+                        <!-- Benefit 1 -->
+                        <div class="flex gap-5 group">
+                            <div class="w-14 h-14 rounded bg-leyton-green border border-leyton-copper/30 flex items-center justify-center text-leyton-copper shadow-lg group-hover:border-leyton-copper transition-colors">
+                                <i class="fa-regular fa-clock text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-leyton-cream font-header font-bold text-xl uppercase mb-1">Puntualidad Garantizada</h4>
+                                <p class="text-sm text-gray-500">Tu silla te espera a la hora exacta.</p>
+                            </div>
+                        </div>
+                        <!-- Benefit 2 -->
+                        <div class="flex gap-5 group">
+                            <div class="w-14 h-14 rounded bg-leyton-green border border-leyton-copper/30 flex items-center justify-center text-leyton-copper shadow-lg group-hover:border-leyton-copper transition-colors">
+                                <i class="fa-solid fa-wine-glass text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-leyton-cream font-header font-bold text-xl uppercase mb-1">Bebida de Cortesía</h4>
+                                <p class="text-sm text-gray-500">Disfruta un café, agua o whiskey mientras te relajas.</p>
+                            </div>
+                        </div>
+                        <!-- Benefit 3 -->
+                        <div class="flex gap-5 group">
+                            <div class="w-14 h-14 rounded bg-leyton-green border border-leyton-copper/30 flex items-center justify-center text-leyton-copper shadow-lg group-hover:border-leyton-copper transition-colors">
+                                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-leyton-cream font-header font-bold text-xl uppercase mb-1">Confirmación Inmediata</h4>
+                                <p class="text-sm text-gray-500">Recibe los detalles directo en tu WhatsApp.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Booking Form Card -->
+                <div class="lg:w-7/12 w-full">
+                    <div class="bg-leyton-green p-8 md:p-10 rounded-sm shadow-2xl border border-leyton-copper/20 relative overflow-hidden">
+                        <!-- Decorative Header within Form -->
+                        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-leyton-copper via-leyton-cream to-leyton-copper"></div>
+                        
+                        <form id="bookingForm" class="space-y-6 relative z-10">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Nombre -->
+                                <div class="space-y-2">
+                                    <label class="text-xs uppercase tracking-widest text-leyton-copper font-bold">Nombre y Apellido</label>
+                                    <div class="relative">
+                                        <i class="fa-regular fa-user absolute left-4 top-3.5 text-leyton-cream/50"></i>
+                                        <input type="text" required class="w-full bg-leyton-black/50 border border-leyton-cream/10 text-leyton-cream pl-10 pr-4 py-3 rounded-sm focus:outline-none focus:border-leyton-copper focus:ring-1 focus:ring-leyton-copper transition-colors" placeholder="Tu nombre completo">
+                                    </div>
+                                </div>
+                                <!-- WhatsApp -->
+                                <div class="space-y-2">
+                                    <label class="text-xs uppercase tracking-widest text-leyton-copper font-bold">WhatsApp</label>
+                                    <div class="relative">
+                                        <i class="fa-brands fa-whatsapp absolute left-4 top-3.5 text-leyton-cream/50"></i>
+                                        <input type="tel" required class="w-full bg-leyton-black/50 border border-leyton-cream/10 text-leyton-cream pl-10 pr-4 py-3 rounded-sm focus:outline-none focus:border-leyton-copper focus:ring-1 focus:ring-leyton-copper transition-colors" placeholder="Ej: 0991234567">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Servicio -->
+                                <div class="space-y-2">
+                                    <label class="text-xs uppercase tracking-widest text-leyton-copper font-bold">Servicio</label>
+                                    <div class="relative">
+                                        <i class="fa-solid fa-scissors absolute left-4 top-3.5 text-leyton-cream/50"></i>
+                                        <select required class="w-full bg-leyton-black/50 border border-leyton-cream/10 text-leyton-cream pl-10 pr-4 py-3 rounded-sm focus:outline-none focus:border-leyton-copper focus:ring-1 focus:ring-leyton-copper transition-colors appearance-none cursor-pointer">
+                                            <option value="" class="bg-leyton-black text-gray-500">Seleccionar servicio...</option>
+                                            <option value="corte" class="bg-leyton-black">Corte Normal</option>
+                                            <option value="barba" class="bg-leyton-black">Barba & Toalla</option>
+                                            <option value="full" class="bg-leyton-black">Full Experience</option>
+                                        </select>
+                                        <i class="fa-solid fa-chevron-down absolute right-4 top-4 text-xs text-leyton-copper pointer-events-none"></i>
+                                    </div>
+                                </div>
+                                <!-- Fecha y Hora -->
+                                <div class="space-y-2">
+                                    <label class="text-xs uppercase tracking-widest text-leyton-copper font-bold">Fecha y Hora</label>
+                                    <div class="relative">
+                                        <input type="datetime-local" required class="w-full bg-leyton-black/50 border border-leyton-cream/10 text-leyton-cream px-4 py-3 rounded-sm focus:outline-none focus:border-leyton-copper focus:ring-1 focus:ring-leyton-copper transition-colors calendar-icon-white">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comentarios -->
+                            <div class="space-y-2">
+                                <label class="text-xs uppercase tracking-widest text-leyton-copper font-bold">Comentarios (Opcional)</label>
+                                <textarea rows="2" class="w-full bg-leyton-black/50 border border-leyton-cream/10 text-leyton-cream px-4 py-3 rounded-sm focus:outline-none focus:border-leyton-copper focus:ring-1 focus:ring-leyton-copper transition-colors" placeholder="¿Algún detalle especial?"></textarea>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="w-full bg-leyton-copper text-white font-header font-bold uppercase tracking-[0.15em] py-4 rounded-sm hover:bg-leyton-copper-hover transition-all duration-300 transform active:scale-[0.99] shadow-lg mt-4 border border-white/5">
+                                Confirmar Reserva
+                            </button>
+                            
+                            <p class="text-center text-xs text-gray-500 mt-2">No requerimos pago anticipado.</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="servicios" class="py-24 pattern-bg border-t border-leyton-black">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-20">
+                <span class="text-leyton-copper font-header tracking-[0.3em] uppercase text-sm font-bold">Experiencia Premium</span>
+                <h2 class="text-4xl md:text-5xl font-header font-bold text-leyton-cream mt-3">SERVICIOS DE ELITE</h2>
+                <div class="w-16 h-0.5 bg-leyton-copper mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Card 1: Corte -->
+                <div class="bg-leyton-black p-10 rounded-sm border border-leyton-white/5 hover:border-leyton-copper transition-all duration-300 group hover:-translate-y-2 shadow-xl flex flex-col items-center text-center relative">
+                    <div class="w-20 h-20 bg-leyton-green rounded-full flex items-center justify-center mb-8 border border-leyton-copper/20 group-hover:border-leyton-copper transition-colors">
+                        <i class="fa-solid fa-scissors text-3xl text-leyton-cream group-hover:text-leyton-copper transition-colors"></i>
+                    </div>
+                    <h3 class="text-2xl font-header font-medium text-white mb-4 uppercase tracking-wide">Corte Normal</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-8 flex-grow">
+                        Asesoramiento de imagen, lavado capilar, corte de precisión a tijera o máquina y peinado final con productos premium.
+                    </p>
+                    <span class="text-leyton-copper font-header font-bold text-2xl border-t border-leyton-white/10 pt-4 w-full block">$3.00</span>
+                </div>
+
+                <!-- Card 2: Full Experience (Destacado) -->
+                <div class="bg-gradient-to-b from-leyton-green to-leyton-black p-10 rounded-sm border border-leyton-copper transition-all duration-300 transform md:-translate-y-4 shadow-copper flex flex-col items-center text-center relative">
+                    <div class="absolute top-0 right-0 bg-leyton-copper text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1.5">Más Popular</div>
+                    
+                    <div class="w-20 h-20 bg-leyton-black rounded-full flex items-center justify-center mb-8 border border-leyton-copper shadow-[0_0_15px_rgba(139,94,60,0.2)]">
+                        <i class="fa-solid fa-crown text-3xl text-leyton-copper"></i>
+                    </div>
+                    <h3 class="text-2xl font-header font-bold text-white mb-4 uppercase tracking-wide">Full Experience</h3>
+                    <p class="text-leyton-cream/80 text-sm leading-relaxed mb-8 flex-grow">
+                         Corte de cabello + Perfilado de barba + Mascarilla negra.
+                    </p>
+                    <span class="text-leyton-copper font-header font-bold text-3xl border-t border-leyton-copper/30 pt-4 w-full block">$5.00</span>
+                </div>
+
+                <!-- Card 3: Barba -->
+                <div class="bg-leyton-black p-10 rounded-sm border border-leyton-white/5 hover:border-leyton-copper transition-all duration-300 group hover:-translate-y-2 shadow-xl flex flex-col items-center text-center relative">
+                    <div class="w-20 h-20 bg-leyton-green rounded-full flex items-center justify-center mb-8 border border-leyton-copper/20 group-hover:border-leyton-copper transition-colors">
+                        <i class="fa-solid fa-sink text-3xl text-leyton-cream group-hover:text-leyton-copper transition-colors"></i>
+                    </div>
+                    <h3 class="text-2xl font-header font-medium text-white mb-4 uppercase tracking-wide">Barba & Toalla</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-8 flex-grow">
+                        Ritual relajante con vapor , toalla caliente, aceites esenciales  y perfilado con navaja tradicional.
+                    </p>
+                    <span class="text-leyton-copper font-header font-bold text-2xl border-t border-leyton-white/10 pt-4 w-full block">$20.00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OPINIONES -->
+    <section id="opiniones" class="py-24 bg-leyton-black relative">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-header font-bold text-center text-leyton-cream mb-16">CLIENTES SATISFECHOS</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-leyton-green/20 p-8 rounded border-l-2 border-leyton-copper backdrop-blur-sm">
+                    <div class="flex text-leyton-copper mb-4 text-xs gap-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-400 italic mb-6 font-light text-sm leading-relaxed">"La atención al detalle es impresionante. El ambiente verde oscuro y madera te hace sentir en una película. Mi lugar fijo desde hoy."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-leyton-copper flex items-center justify-center text-white font-header font-bold">AG</div>
+                        <div>
+                            <span class="text-white font-bold text-sm uppercase block">Josue.</span>
+                            <span class="text-xs text-gray-500">Cliente Frecuente</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-leyton-green/20 p-8 rounded border-l-2 border-leyton-copper backdrop-blur-sm">
+                    <div class="flex text-leyton-copper mb-4 text-xs gap-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-400 italic mb-6 font-light text-sm leading-relaxed">"Reservé por la web y funcionó perfecto. Llegué y mi café estaba listo. El corte 'Full Experience' vale cada centavo."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-leyton-copper flex items-center justify-center text-white font-header font-bold">MR</div>
+                        <div>
+                            <span class="text-white font-bold text-sm uppercase block">Alex.</span>
+                            <span class="text-xs text-gray-500">Primera Visita</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-leyton-green/20 p-8 rounded border-l-2 border-leyton-copper backdrop-blur-sm">
+                    <div class="flex text-leyton-copper mb-4 text-xs gap-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-400 italic mb-6 font-light text-sm leading-relaxed">"Excelentes profesionales. Entendieron exactamente lo que quería para mi barba. El diseño del local es brutal."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-leyton-copper flex items-center justify-center text-white font-header font-bold">LS</div>
+                        <div>
+                            <span class="text-white font-bold text-sm uppercase block">Matias.</span>
+                            <span class="text-xs text-gray-500">Cliente VIP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-leyton-dark border-t border-leyton-copper/20 pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-start gap-10 text-center md:text-left">
+                <!-- Brand -->
+                <div class="max-w-xs">
+                    <h3 class="text-xl font-header font-bold text-leyton-cream uppercase mb-4 tracking-widest">
+                        THE BARBE LEYTON
+                    </h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Redefiniendo el cuidado masculino. Un espacio donde la tradición se encuentra con la vanguardia.
+                    </p>
+                </div>
+                
+                <!-- Horarios -->
+                <div>
+                    <h4 class="text-leyton-copper font-bold uppercase mb-4 text-sm tracking-widest">Horarios de Atención</h4>
+                    <ul class="text-gray-400 text-sm space-y-2 font-light">
+                        <li><span class="text-leyton-cream">Lunes - Viernes:</span> 10:00 AM - 09:00 PM</li>
+                        <li><span class="text-leyton-cream">Sábados:</span>  09:00 AM - 09:00 PM</li>
+                        <li><span class="text-leyton-cream">Domingos:</span> 09:00 AM - 09:00 PM</li>
+                    </ul>
+                </div>
+
+                <!-- Social -->
+                <div>
+                    <h4 class="text-leyton-copper font-bold uppercase mb-4 text-sm tracking-widest">Síguenos</h4>
+                    <div class="flex justify-center md:justify-start gap-4">
+                        <a href="#" class="w-10 h-10 rounded bg-leyton-black flex items-center justify-center text-leyton-cream hover:bg-leyton-copper hover:text-white transition-all"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded bg-leyton-black flex items-center justify-center text-leyton-cream hover:bg-leyton-copper hover:text-white transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded bg-leyton-black flex items-center justify-center text-leyton-cream hover:bg-leyton-copper hover:text-white transition-all"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-leyton-white/5 mt-16 pt-8 text-center">
+                <p class="text-gray-600 text-xs font-light tracking-wide">&copy; 2024 THE BARBE LEYTON. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE ÉXITO -->
+    <div id="successModal" class="fixed inset-0 z-[60] flex items-center justify-center px-4 opacity-0 pointer-events-none transition-opacity duration-300 bg-black/90 backdrop-blur-sm">
+        <div class="bg-leyton-green border border-leyton-copper p-8 rounded-sm max-w-sm w-full text-center shadow-2xl transform scale-95 transition-transform duration-300" id="modalContent">
+            <div class="w-16 h-16 rounded-full bg-leyton-black flex items-center justify-center mx-auto mb-6 border border-leyton-copper">
+                <i class="fa-solid fa-check text-2xl text-leyton-copper"></i>
+            </div>
+            <h3 class="text-2xl font-header font-bold text-leyton-cream mb-2 uppercase">¡Reserva Enviada!</h3>
+            <p class="text-gray-400 text-sm mb-8 font-light">Gracias por elegir The Barbe Leyton. Te hemos enviado los detalles a tu WhatsApp.</p>
+            <button onclick="closeModal()" class="w-full bg-leyton-copper text-white font-bold py-3 rounded-sm hover:bg-leyton-copper-hover transition-colors uppercase tracking-widest text-sm">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Navbar Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('py-3', 'bg-leyton-green/98', 'shadow-xl');
+                navbar.classList.remove('bg-leyton-green/95', 'py-4');
+            } else {
+                navbar.classList.add('bg-leyton-green/95', 'py-4');
+                navbar.classList.remove('py-3', 'bg-leyton-green/98', 'shadow-xl');
+            }
+        });
+
+        // Mobile Menu
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Form Logic
+        const form = document.getElementById('bookingForm');
+        const modal = document.getElementById('successModal');
+        const modalContent = document.getElementById('modalContent');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            
+            // Loading state
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> PROCESANDO...';
+            btn.disabled = true;
+            btn.classList.add('opacity-75');
+
+            setTimeout(() => {
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+                
+                form.reset();
+                btn.innerText = originalText;
+                btn.disabled = false;
+                btn.classList.remove('opacity-75');
+            }, 1500);
+        });
+
+        function closeModal() {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+    </script>
+</body>
+</html>
